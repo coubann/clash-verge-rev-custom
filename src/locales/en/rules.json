@@ -1,0 +1,118 @@
+{
+  "page": {
+    "provider": {
+      "trigger": "Rule Provider",
+      "dialogTitle": "Rule Providers",
+      "actions": {
+        "updateAll": "Update All",
+        "update": "Update"
+      }
+    },
+    "title": "Rules"
+  },
+  "feedback": {
+    "notifications": {
+      "provider": {
+        "updateSuccess": "{{name}} updated successfully",
+        "updateFailed": "Failed to update {{name}}: {{message}}",
+        "genericError": "Update failed: {{message}}",
+        "none": "No providers available to update",
+        "allUpdated": "All providers updated successfully"
+      }
+    }
+  },
+  "modals": {
+    "editor": {
+      "form": {
+        "labels": {
+          "type": "Rule Type",
+          "content": "Rule Content",
+          "proxyPolicy": "Proxy Policy"
+        },
+        "toggles": {
+          "noResolve": "No Resolve"
+        },
+        "actions": {
+          "prependRule": "Prepend Rule",
+          "appendRule": "Append Rule"
+        },
+        "validation": {
+          "conditionRequired": "Rule Condition Required",
+          "invalidRule": "Invalid Rule"
+        }
+      },
+      "ruleTypes": {
+        "DOMAIN": "Match full domain (DOMAIN)",
+        "DOMAIN-SUFFIX": "Match domain suffix (DOMAIN-SUFFIX)",
+        "DOMAIN-KEYWORD": "Match domain keyword (DOMAIN-KEYWORD)",
+        "DOMAIN-REGEX": "Match domain using regex (DOMAIN-REGEX)",
+        "GEOSITE": "Match domains in GeoSite (GEOSITE)",
+        "GEOIP": "Match IP country code (GEOIP)",
+        "SRC-GEOIP": "Match source IP country code (SRC-GEOIP)",
+        "IP-ASN": "Match IP ASN (IP-ASN)",
+        "SRC-IP-ASN": "Match source IP ASN (SRC-IP-ASN)",
+        "IP-CIDR": "Match IP address range (IP-CIDR)",
+        "IP-CIDR6": "Match IPv6 address range (IP-CIDR6)",
+        "SRC-IP-CIDR": "Match source IP address range (SRC-IP-CIDR)",
+        "IP-SUFFIX": "Match IP suffix range (IP-SUFFIX)",
+        "SRC-IP-SUFFIX": "Match source IP suffix range (SRC-IP-SUFFIX)",
+        "SRC-PORT": "Match source port range (SRC-PORT)",
+        "DST-PORT": "Match destination port range (DST-PORT)",
+        "IN-PORT": "Match inbound port (IN-PORT)",
+        "DSCP": "DSCP tag (TPROXY UDP inbound only) (DSCP)",
+        "PROCESS-NAME": "Match process name (PROCESS-NAME)",
+        "PROCESS-PATH": "Match full process path (PROCESS-PATH)",
+        "PROCESS-NAME-REGEX": "Match process name using regex (PROCESS-NAME-REGEX)",
+        "PROCESS-PATH-REGEX": "Match full process path using regex (PROCESS-PATH-REGEX)",
+        "NETWORK": "Match network protocol (TCP/UDP) (NETWORK)",
+        "UID": "Match Linux user ID (UID)",
+        "IN-TYPE": "Match inbound type (IN-TYPE)",
+        "IN-USER": "Match inbound username (IN-USER)",
+        "IN-NAME": "Match inbound name (IN-NAME)",
+        "SUB-RULE": "Sub-rule (SUB-RULE)",
+        "RULE-SET": "Match rule set (RULE-SET)",
+        "AND": "Logical AND (AND)",
+        "OR": "Logical OR (OR)",
+        "NOT": "Logical NOT (NOT)",
+        "MATCH": "Match all requests (MATCH)"
+      },
+      "quickAdd": {
+        "title": "Quick Add",
+        "websiteLabel": "Website, domain, or IP",
+        "websitePlaceholder": "https://example.com or 10.0.0.0/8",
+        "subdomains": "Match subdomains",
+        "addWebsite": "Add website rule",
+        "addProcess": "Add running program",
+        "preview": "Rule preview",
+        "invalidWebsite": "Enter a valid website, domain, IP, or CIDR",
+        "processDialogTitle": "Choose running programs",
+        "processSearch": "Search by program name or path",
+        "processPath": "Use full program path (PROCESS-PATH)",
+        "noProcesses": "No matching running programs",
+        "selectedCount": "{{count}} selected",
+        "addSelected": "Add selected rules",
+        "invalidProcess": "No valid program rule to add",
+        "importButton": "Import table / rule file",
+        "importParsing": "Parsing…",
+        "importHint": "CSV, TSV, TXT, or XLSX. Use a domain/site alone, or a full rule (TYPE,target,policy). Headers are detected; an empty policy uses the policy above.",
+        "importTitle": "Import rule preview",
+        "importSummary": "{{count}} usable rules found in {{file}}",
+        "importDuplicates": "{{count}} duplicate rules skipped",
+        "importErrors": "{{count}} invalid rows",
+        "importPreviewLabel": "Rules to import (showing the first {{count}})",
+        "importConfirm": "Import {{count}} rules",
+        "importEmpty": "No usable rules found in this file",
+        "importFileError": "Failed to read file: {{message}}",
+        "importSuccess": "{{count}} rules added. Save to apply them.",
+        "addPopularPreset": "Add popular blocked sites",
+        "presetSuccess": "{{count}} popular site rules added. Save to apply them."
+      },
+      "editRule": {
+        "title": "Edit Rule",
+        "label": "Full rule",
+        "invalid": "Enter a complete rule, for example DOMAIN-SUFFIX,example.com,Proxy"
+      },
+      "title": "Edit Rules"
+    }
+  }
+}

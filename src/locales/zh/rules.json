@@ -1,0 +1,118 @@
+{
+  "page": {
+    "provider": {
+      "trigger": "规则集合",
+      "dialogTitle": "规则集合",
+      "actions": {
+        "updateAll": "更新全部",
+        "update": "更新"
+      }
+    },
+    "title": "规则"
+  },
+  "feedback": {
+    "notifications": {
+      "provider": {
+        "updateSuccess": "{{name}} 更新成功",
+        "updateFailed": "{{name}} 更新失败: {{message}}",
+        "genericError": "更新失败: {{message}}",
+        "none": "没有可更新的规则集合",
+        "allUpdated": "所有规则集合均已更新"
+      }
+    }
+  },
+  "modals": {
+    "editor": {
+      "form": {
+        "labels": {
+          "type": "规则类型",
+          "content": "规则内容",
+          "proxyPolicy": "代理策略"
+        },
+        "toggles": {
+          "noResolve": "跳过 DNS 解析"
+        },
+        "actions": {
+          "prependRule": "添加前置规则",
+          "appendRule": "添加后置规则"
+        },
+        "validation": {
+          "conditionRequired": "规则条件缺失",
+          "invalidRule": "无效规则"
+        }
+      },
+      "ruleTypes": {
+        "DOMAIN": "匹配完整域名 (DOMAIN)",
+        "DOMAIN-SUFFIX": "匹配域名后缀 (DOMAIN-SUFFIX)",
+        "DOMAIN-KEYWORD": "匹配域名关键字 (DOMAIN-KEYWORD)",
+        "DOMAIN-REGEX": "匹配域名正则表达式 (DOMAIN-REGEX)",
+        "GEOSITE": "匹配 GeoSite 内的域名 (GEOSITE)",
+        "GEOIP": "匹配 IP 所属国家代码 (GEOIP)",
+        "SRC-GEOIP": "匹配来源 IP 所属国家代码 (SRC-GEOIP)",
+        "IP-ASN": "匹配 IP 所属 ASN (IP-ASN)",
+        "SRC-IP-ASN": "匹配来源 IP 所属 ASN (SRC-IP-ASN)",
+        "IP-CIDR": "匹配 IP 地址范围 (IP-CIDR)",
+        "IP-CIDR6": "匹配 IP 地址范围 (IP-CIDR6)",
+        "SRC-IP-CIDR": "匹配来源 IP 地址范围 (SRC-IP-CIDR)",
+        "IP-SUFFIX": "匹配 IP 后缀范围 (IP-SUFFIX)",
+        "SRC-IP-SUFFIX": "匹配来源 IP 后缀范围 (SRC-IP-SUFFIX)",
+        "SRC-PORT": "匹配请求来源端口范围 (SRC-PORT)",
+        "DST-PORT": "匹配请求目标端口范围 (DST-PORT)",
+        "IN-PORT": "匹配入站端口 (IN-PORT)",
+        "DSCP": "匹配 DSCP 标记 (DSCP)",
+        "PROCESS-NAME": "匹配进程名称 (PROCESS-NAME)",
+        "PROCESS-PATH": "匹配完整进程路径 (PROCESS-PATH)",
+        "PROCESS-NAME-REGEX": "正则匹配完整进程名称 (PROCESS-NAME-REGEX)",
+        "PROCESS-PATH-REGEX": "正则匹配完整进程路径 (PROCESS-PATH-REGEX)",
+        "NETWORK": "匹配 TCP/UDP (NETWORK)",
+        "UID": "匹配 Linux USER ID (UID)",
+        "IN-TYPE": "匹配入站类型 (IN-TYPE)",
+        "IN-USER": "匹配入站用户名 (IN-USER)",
+        "IN-NAME": "匹配入站名称 (IN-NAME)",
+        "SUB-RULE": "匹配至子规则 (SUB-RULE)",
+        "RULE-SET": "引用规则集合 (RULE-SET)",
+        "AND": "逻辑与 (AND)",
+        "OR": "逻辑或 (OR)",
+        "NOT": "逻辑非 (NOT)",
+        "MATCH": "匹配所有请求 (MATCH)"
+      },
+      "quickAdd": {
+        "title": "快捷添加",
+        "websiteLabel": "网站、域名或 IP",
+        "websitePlaceholder": "https://example.com 或 10.0.0.0/8",
+        "subdomains": "同时匹配子域名",
+        "addWebsite": "添加网站规则",
+        "addProcess": "从运行中的程序添加",
+        "preview": "规则预览",
+        "invalidWebsite": "请输入有效的网站、域名、IP 或 CIDR",
+        "processDialogTitle": "选择运行中的程序",
+        "processSearch": "按程序名或路径搜索",
+        "processPath": "使用完整程序路径 (PROCESS-PATH)",
+        "noProcesses": "没有匹配的运行中程序",
+        "selectedCount": "已选择 {{count}} 个",
+        "addSelected": "添加所选规则",
+        "invalidProcess": "没有可添加的有效程序规则",
+        "importButton": "导入表格 / 规则文件",
+        "importParsing": "正在解析…",
+        "importHint": "支持 CSV、TSV、TXT、XLSX。可只填域名/网站，也可填“规则类型,目标,策略”；有表头时按列名识别，未填策略使用上方策略。",
+        "importTitle": "导入规则预览",
+        "importSummary": "从 {{file}} 解析到 {{count}} 条可用规则",
+        "importDuplicates": "已忽略 {{count}} 条重复规则",
+        "importErrors": "{{count}} 行无效",
+        "importPreviewLabel": "将导入的规则（显示前 {{count}} 条）",
+        "importConfirm": "导入 {{count}} 条规则",
+        "importEmpty": "文件中没有可导入的有效规则",
+        "importFileError": "读取文件失败：{{message}}",
+        "importSuccess": "已添加 {{count}} 条规则，保存后生效",
+        "addPopularPreset": "一键添加常用被墙网站",
+        "presetSuccess": "已添加 {{count}} 条常用网站规则，保存后生效"
+      },
+      "editRule": {
+        "title": "编辑规则",
+        "label": "完整规则",
+        "invalid": "请输入完整规则，例如 DOMAIN-SUFFIX,example.com,代理"
+      },
+      "title": "编辑规则"
+    }
+  }
+}
