@@ -107,6 +107,17 @@
         "addPopularPreset": "一键添加常用被墙网站",
         "presetSuccess": "已添加 {{count}} 条常用网站规则，保存后生效"
       },
+      "export": {
+        "button": "导出规则",
+        "effective": "导出生效规则 (.txt)",
+        "config": "导出规则配置 (.yaml)",
+        "filterTxt": "文本文件",
+        "filterYaml": "YAML 文件",
+        "effectiveSuccess": "已导出 {{count}} 条生效规则",
+        "configSuccess": "规则配置已导出",
+        "invalidConfig": "当前 YAML 无法解析或格式不正确",
+        "failed": "导出失败：{{message}}"
+      },
       "editRule": {
         "title": "编辑规则",
         "label": "完整规则",

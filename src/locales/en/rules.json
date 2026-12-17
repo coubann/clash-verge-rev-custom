@@ -107,6 +107,17 @@
         "addPopularPreset": "Add popular blocked sites",
         "presetSuccess": "{{count}} popular site rules added. Save to apply them."
       },
+      "export": {
+        "button": "Export rules",
+        "effective": "Export effective rules (.txt)",
+        "config": "Export rule configuration (.yaml)",
+        "filterTxt": "Text file",
+        "filterYaml": "YAML file",
+        "effectiveSuccess": "Exported {{count}} effective rules",
+        "configSuccess": "Rule configuration exported",
+        "invalidConfig": "The current YAML cannot be parsed or has an invalid format",
+        "failed": "Export failed: {{message}}"
+      },
       "editRule": {
         "title": "Edit Rule",
         "label": "Full rule",

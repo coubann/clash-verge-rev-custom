@@ -17,6 +17,7 @@ A Clash Meta GUI based on <a href="https://github.com/tauri-apps/tauri">Tauri</a
 - **从运行中的程序添加**：列出当前运行中的进程及其可执行文件路径，点选进程即可添加对应的 `PROCESS-NAME` 规则。
 - **导入表格/规则文件**：支持 `.xlsx`、`.csv`、`.tsv`、`.txt`。文件中可以只填域名/网址，也可填写完整规则（如 `DOMAIN-SUFFIX,example.com,节点选择`），支持表头识别、策略列、去重与错误行提示。
 - **一键添加常用被墙网站**：内置 Google、YouTube、Facebook、X、Instagram、WhatsApp、Telegram、Wikipedia、Reddit 等常用站点规则，可按需一键加入并继续微调。
+- **导出规则**：规则编辑器右上角支持导出生效规则（每行一条的 `.txt`，可直接再次导入）和规则配置（`.yaml`，可备份或迁移），均通过系统“另存为”对话框选择保存位置。
 - **规则可修改/删除**：规则列表支持编辑、优先级调整与删除，保存后立即应用到配置。
 
 详细使用说明见 [docs/RULE_IMPORT.md](./docs/RULE_IMPORT.md)。

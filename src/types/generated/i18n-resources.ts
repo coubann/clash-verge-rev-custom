@@ -666,6 +666,17 @@ export interface TranslationResources {
             label: string
             title: string
           }
+          export: {
+            button: string
+            config: string
+            configSuccess: string
+            effective: string
+            effectiveSuccess: string
+            failed: string
+            filterTxt: string
+            filterYaml: string
+            invalidConfig: string
+          }
           form: {
             actions: {
               appendRule: string

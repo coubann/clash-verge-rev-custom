@@ -1,5 +1,6 @@
 import { arrayMove } from '@dnd-kit/helpers'
 import {
+  DownloadRounded,
   VerticalAlignBottomRounded,
   VerticalAlignTopRounded,
 } from '@mui/icons-material'
@@ -14,9 +15,13 @@ import {
   List,
   ListItem,
   ListItemText,
+  Menu,
+  MenuItem,
   TextField,
   styled,
 } from '@mui/material'
+import { save } from '@tauri-apps/plugin-dialog'
+import { writeTextFile } from '@tauri-apps/plugin-fs'
 import { useLockFn } from 'ahooks'
 import * as yaml from 'js-yaml'
 import {
@@ -41,6 +46,13 @@ import type { MonacoEditorInstance } from '@/types/monaco'
 import { MONACO_FONT_FAMILY } from '@/utils/font-family'
 import getSystem from '@/utils/get-system'
 import { isValidIpCidr } from '@/utils/network'
+import {
+  buildEffectiveRules,
+  createRuleExportFileName,
+  type RuleSequences,
+  serializeEffectiveRules,
+  serializeRuleSequences,
+} from '@/utils/rule-export'
 import { isValidRuleDraft, replaceRuleInList } from '@/utils/rule-tools'
 import { parseYamlSafe } from '@/utils/yaml'
 
@@ -61,9 +73,9 @@ interface Props {
 }
 
 const portValidator = (value: string): boolean => {
-  return new RegExp(
-    '^(?:[1-9]\\d{0,3}|[1-5]\\d{4}|6[0-4]\\d{3}|65[0-4]\\d{2}|655[0-2]\\d|6553[0-5])$',
-  ).test(value)
+  return /^(?:[1-9]\d{0,3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$/.test(
+    value,
+  )
 }
 
 const rules: {
@@ -288,6 +300,10 @@ export const RulesEditorViewer = (props: Props) => {
     original: string
     value: string
   } | null>(null)
+  const [exportMenuAnchor, setExportMenuAnchor] = useState<HTMLElement | null>(
+    null,
+  )
+  const [exporting, setExporting] = useState(false)
   const hasLoadedSeqConfigRef = useRef(false)
 
   const filteredPrependSeq = useMemo(
@@ -643,6 +659,84 @@ export const RulesEditorViewer = (props: Props) => {
     setRuleEdit(null)
   }
 
+  const getCurrentRuleSequences = (): RuleSequences | null => {
+    if (visualization) {
+      return { prepend: prependSeq, append: appendSeq, delete: deleteSeq }
+    }
+
+    const obj = parseYamlSafe(currData)
+    if (obj === undefined) return null
+    if (obj === null) return { prepend: [], append: [], delete: [] }
+    if (typeof obj !== 'object' || Array.isArray(obj)) return null
+
+    const config = obj as Record<string, unknown>
+    const readSequence = (value: unknown): string[] | null => {
+      if (value === undefined || value === null) return []
+      if (!Array.isArray(value)) return null
+      if (!value.every((item) => typeof item === 'string')) return null
+      return value as string[]
+    }
+    const prepend = readSequence(config.prepend)
+    const append = readSequence(config.append)
+    const remove = readSequence(config.delete)
+    if (!prepend || !append || !remove) return null
+
+    return { prepend, append, delete: remove }
+  }
+
+  const handleExport = async (format: 'effective' | 'config') => {
+    setExportMenuAnchor(null)
+    if (exporting) return
+
+    const sequences = getCurrentRuleSequences()
+    if (!sequences) {
+      showNotice.error(t('rules.modals.editor.export.invalidConfig'))
+      return
+    }
+
+    setExporting(true)
+    try {
+      const extension = format === 'effective' ? 'txt' : 'yaml'
+      const savePath = await save({
+        defaultPath: createRuleExportFileName(extension),
+        filters: [
+          {
+            name:
+              format === 'effective'
+                ? t('rules.modals.editor.export.filterTxt')
+                : t('rules.modals.editor.export.filterYaml'),
+            extensions: [extension],
+          },
+        ],
+      })
+      if (!savePath || Array.isArray(savePath)) return
+
+      if (format === 'effective') {
+        const effectiveRules = buildEffectiveRules(ruleList, sequences)
+        await writeTextFile(savePath, serializeEffectiveRules(effectiveRules))
+        showNotice.success(
+          t('rules.modals.editor.export.effectiveSuccess', {
+            count: effectiveRules.length,
+          }),
+        )
+      } else {
+        await writeTextFile(
+          savePath,
+          visualization ? serializeRuleSequences(sequences) : currData,
+        )
+        showNotice.success(t('rules.modals.editor.export.configSuccess'))
+      }
+    } catch (err) {
+      showNotice.error(
+        t('rules.modals.editor.export.failed', {
+          message: err instanceof Error ? err.message : String(err),
+        }),
+      )
+    } finally {
+      setExporting(false)
+    }
+  }
+
   return (
     <>
       <Dialog
@@ -654,9 +748,44 @@ export const RulesEditorViewer = (props: Props) => {
       >
         <DialogTitle>
           {
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
               {t('rules.modals.editor.title')}
-              <Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  startIcon={<DownloadRounded />}
+                  disabled={exporting}
+                  aria-haspopup="menu"
+                  aria-expanded={Boolean(exportMenuAnchor)}
+                  onClick={(event) => setExportMenuAnchor(event.currentTarget)}
+                >
+                  {t('rules.modals.editor.export.button')}
+                </Button>
+                <Menu
+                  anchorEl={exportMenuAnchor}
+                  open={Boolean(exportMenuAnchor)}
+                  onClose={() => setExportMenuAnchor(null)}
+                  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                  transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                >
+                  <MenuItem
+                    dense
+                    onClick={() => void handleExport('effective')}
+                  >
+                    {t('rules.modals.editor.export.effective')}
+                  </MenuItem>
+                  <MenuItem dense onClick={() => void handleExport('config')}>
+                    {t('rules.modals.editor.export.config')}
+                  </MenuItem>
+                </Menu>
                 <Button
                   variant="contained"
                   size="small"
